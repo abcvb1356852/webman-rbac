@@ -1,5 +1,5 @@
 {
-    "name": "webman/rbac",
+    "name": "abcvb1356852/webman-rbac",
     "description": "A powerful RBAC (Role-Based Access Control) plugin for Webman framework with admin interface",
     "keywords": [
         "webman",
@@ -15,18 +15,16 @@
     ],
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/your-username/webman-rbac",
+    "homepage": "https://github.com/abcvb1356852/webman-rbac",
     "support": {
-        "issues": "https://github.com/your-username/webman-rbac/issues",
-        "source": "https://github.com/your-username/webman-rbac",
-        "docs": "https://github.com/your-username/webman-rbac/blob/main/README.md"
+        "issues": "https://github.com/abcvb1356852/webman-rbac/issues",
+        "source": "https://github.com/abcvb1356852/webman-rbac",
+        "docs": "https://github.com/abcvb1356852/webman-rbac/blob/main/README.md"
     },
     "authors": [
         {
-            "name": "Your Name",
-            "email": "your-email@example.com",
-            "homepage": "https://your-website.com",
-            "role": "Developer"
+            "name": "sj",
+            "email": "362795776@qq.com"
         }
     ],
     "require": {
