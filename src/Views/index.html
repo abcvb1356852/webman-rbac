@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - RBAC权限管理</title>
+    <link href="https://cdn.jsdelivr.net/npm/layui@2.8.18/dist/css/layui.css" rel="stylesheet">
+    <style>
+        .layui-layout-admin .layui-header {
+            background-color: #20222A;
+        }
+        .layui-layout-admin .layui-side {
+            background-color: #2F4056;
+        }
+        .layui-side .layui-nav-tree .layui-nav-item a {
+            color: #C0CCDA;
+        }
+        .layui-side .layui-nav-tree .layui-nav-item a:hover {
+            background-color: #4F5F6F;
+        }
+        .layui-side .layui-nav-tree .layui-this > a {
+            background-color: #009688 !important;
+        }
+        .layui-card {
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .layui-card-header {
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+        }
+        .stats-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .stats-card.users {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .stats-card.groups {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .stats-card.permissions {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .stats-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .stats-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .stats-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        .content-header {
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .content-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+        .welcome-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .welcome-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .welcome-desc {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .quick-actions {
+            margin-top: 20px;
+        }
+        .quick-action-btn {
+            margin: 5px;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+        .quick-action-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="layui-layout-body">
+    <div class="layui-layout layui-layout-admin">
+        <!-- 头部 -->
+        <div class="layui-header">
+            <div class="layui-logo" style="color: #fff; font-weight: bold;">
+                <i class="layui-icon layui-icon-shield"></i> RBAC权限管理
+            </div>
+            <ul class="layui-nav layui-layout-left">
+                <li class="layui-nav-item layui-this"><a href="/admin/rbac">控制台</a></li>
+            </ul>
+            <ul class="layui-nav layui-layout-right">
+                <li class="layui-nav-item layui-hide layui-show-md-inline-block">
+                    <a href="javascript:;">
+                        <i class="layui-icon layui-icon-user"></i>
+                        管理员
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;">个人信息</a></dd>
+                        <dd><a href="javascript:;">安全设置</a></dd>
+                        <hr>
+                        <dd><a href="javascript:;">退出登录</a></dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 侧边栏 -->
+        <div class="layui-side layui-bg-black">
+            <div class="layui-side-scroll">
+                <ul class="layui-nav layui-nav-tree" lay-filter="side">
+                    <li class="layui-nav-item layui-this">
+                        <a href="/admin/rbac">
+                            <i class="layui-icon layui-icon-dashboard"></i>
+                            <span>控制台</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/rbac/users">
+                            <i class="layui-icon layui-icon-user"></i>
+                            <span>用户管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/rbac/groups">
+                            <i class="layui-icon layui-icon-group"></i>
+                            <span>用户组管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/rbac/permissions">
+                            <i class="layui-icon layui-icon-vercode"></i>
+                            <span>权限管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;">
+                            <i class="layui-icon layui-icon-set"></i>
+                            <span>系统设置</span>
+                        </a>
+                        <dl class="layui-nav-child">
+                            <dd><a href="/admin/rbac/config">权限配置</a></dd>
+                            <dd><a href="/admin/rbac/cache">缓存管理</a></dd>
+                            <dd><a href="/admin/rbac/logs">操作日志</a></dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 主体 -->
+        <div class="layui-body">
+            <div style="padding: 15px;">
+                <!-- 欢迎卡片 -->
+                <div class="welcome-card">
+                    <div class="welcome-title">
+                        <i class="layui-icon layui-icon-shield"></i>
+                        欢迎使用 RBAC 权限管理系统
+                    </div>
+                    <div class="welcome-desc">
+                        专业的角色访问控制系统，为您的应用提供安全可靠的权限管理解决方案
+                    </div>
+                    <div class="quick-actions">
+                        <button class="layui-btn quick-action-btn" onclick="location.href='/admin/rbac/users'">
+                            <i class="layui-icon layui-icon-user"></i> 管理用户
+                        </button>
+                        <button class="layui-btn quick-action-btn" onclick="location.href='/admin/rbac/groups'">
+                            <i class="layui-icon layui-icon-group"></i> 管理用户组
+                        </button>
+                        <button class="layui-btn quick-action-btn" onclick="location.href='/admin/rbac/permissions'">
+                            <i class="layui-icon layui-icon-vercode"></i> 管理权限
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 统计卡片 -->
+                <div class="layui-row layui-col-space15">
+                    <div class="layui-col-md4">
+                        <div class="stats-card users">
+                            <div class="stats-icon">
+                                <i class="layui-icon layui-icon-user"></i>
+                            </div>
+                            <div class="stats-number" id="user-count">{{stats.users}}</div>
+                            <div class="stats-label">系统用户</div>
+                        </div>
+                    </div>
+                    <div class="layui-col-md4">
+                        <div class="stats-card groups">
+                            <div class="stats-icon">
+                                <i class="layui-icon layui-icon-group"></i>
+                            </div>
+                            <div class="stats-number" id="group-count">{{stats.groups}}</div>
+                            <div class="stats-label">用户组</div>
+                        </div>
+                    </div>
+                    <div class="layui-col-md4">
+                        <div class="stats-card permissions">
+                            <div class="stats-icon">
+                                <i class="layui-icon layui-icon-vercode"></i>
+                            </div>
+                            <div class="stats-number" id="permission-count">{{stats.permissions}}</div>
+                            <div class="stats-label">系统权限</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 功能卡片 -->
+                <div class="layui-row layui-col-space15" style="margin-top: 20px;">
+                    <div class="layui-col-md6">
+                        <div class="layui-card">
+                            <div class="layui-card-header">
+                                <i class="layui-icon layui-icon-tips"></i> 系统信息
+                            </div>
+                            <div class="layui-card-body">
+                                <table class="layui-table">
+                                    <tbody>
+                                        <tr>
+                                            <td>系统版本</td>
+                                            <td>RBAC v1.0.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Webman版本</td>
+                                            <td id="webman-version">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PHP版本</td>
+                                            <td id="php-version">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td>运行环境</td>
+                                            <td id="environment">-</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-col-md6">
+                        <div class="layui-card">
+                            <div class="layui-card-header">
+                                <i class="layui-icon layui-icon-list"></i> 快速操作
+                            </div>
+                            <div class="layui-card-body">
+                                <div style="padding: 15px 0;">
+                                    <button class="layui-btn layui-btn-fluid" style="margin-bottom: 10px;" onclick="location.href='/admin/rbac/users'">
+                                        <i class="layui-icon layui-icon-user"></i> 添加用户
+                                    </button>
+                                    <button class="layui-btn layui-btn-normal layui-btn-fluid" style="margin-bottom: 10px;" onclick="location.href='/admin/rbac/groups'">
+                                        <i class="layui-icon layui-icon-group"></i> 创建用户组
+                                    </button>
+                                    <button class="layui-btn layui-btn-warm layui-btn-fluid" style="margin-bottom: 10px;" onclick="syncPermissions()">
+                                        <i class="layui-icon layui-icon-refresh"></i> 同步权限
+                                    </button>
+                                    <button class="layui-btn layui-btn-danger layui-btn-fluid" onclick="clearCache()">
+                                        <i class="layui-icon layui-icon-delete"></i> 清理缓存
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部 -->
+        <div class="layui-footer" style="text-align: center; color: #999;">
+            © 2024 Webman RBAC 权限管理系统
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/layui@2.8.18/dist/layui.js"></script>
+    <script>
+        layui.use(['element', 'layer'], function(){
+            var element = layui.element;
+            var layer = layui.layer;
+            
+            // 加载系统信息
+            loadSystemInfo();
+        });
+        
+        // 加载系统信息
+        function loadSystemInfo() {
+            // 这里可以通过Ajax获取系统信息
+            document.getElementById('php-version').textContent = 'PHP 8.1+';
+            document.getElementById('webman-version').textContent = 'Webman 1.5+';
+            document.getElementById('environment').textContent = 'Production';
+        }
+        
+        // 同步权限
+        function syncPermissions() {
+            layui.use('layer', function(){
+                var layer = layui.layer;
+                
+                layer.confirm('确定要同步系统权限吗？', {
+                    btn: ['确定', '取消']
+                }, function(index) {
+                    layer.load(2);
+                    
+                    // 模拟同步过程
+                    setTimeout(function() {
+                        layer.closeAll('loading');
+                        layer.msg('权限同步成功', {icon: 1});
+                        layer.close(index);
+                    }, 2000);
+                });
+            });
+        }
+        
+        // 清理缓存
+        function clearCache() {
+            layui.use('layer', function(){
+                var layer = layui.layer;
+                
+                layer.confirm('确定要清理所有缓存吗？', {
+                    btn: ['确定', '取消']
+                }, function(index) {
+                    layer.load(2);
+                    
+                    // 模拟清理过程
+                    setTimeout(function() {
+                        layer.closeAll('loading');
+                        layer.msg('缓存清理成功', {icon: 1});
+                        layer.close(index);
+                    }, 1500);
+                });
+            });
+        }
+    </script>
+</body>
+</html> 

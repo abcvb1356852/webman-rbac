@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - RBAC权限管理</title>
+    <link href="https://cdn.jsdelivr.net/npm/layui@2.8.18/dist/css/layui.css" rel="stylesheet">
+    <style>
+        .layui-layout-admin .layui-header {
+            background-color: #20222A;
+        }
+        .layui-layout-admin .layui-side {
+            background-color: #2F4056;
+        }
+        .layui-side .layui-nav-tree .layui-nav-item a {
+            color: #C0CCDA;
+        }
+        .layui-side .layui-nav-tree .layui-nav-item a:hover {
+            background-color: #4F5F6F;
+        }
+        .layui-side .layui-nav-tree .layui-this > a {
+            background-color: #009688 !important;
+        }
+        .layui-card {
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .layui-card-header {
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+        }
+        .stats-card {
+            text-align: center;
+            padding: 20px;
+        }
+        .stats-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #009688;
+        }
+        .stats-label {
+            color: #666;
+            margin-top: 10px;
+        }
+        .content-header {
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .content-header h1 {
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+        .toolbar {
+            margin-bottom: 15px;
+        }
+        .toolbar .layui-btn {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body class="layui-layout-body">
+    <div class="layui-layout layui-layout-admin">
+        <!-- 头部 -->
+        <div class="layui-header">
+            <div class="layui-logo" style="color: #fff; font-weight: bold;">
+                <i class="layui-icon layui-icon-shield"></i> RBAC权限管理
+            </div>
+            <ul class="layui-nav layui-layout-left">
+                <li class="layui-nav-item"><a href="/admin/rbac">控制台</a></li>
+            </ul>
+            <ul class="layui-nav layui-layout-right">
+                <li class="layui-nav-item layui-hide layui-show-md-inline-block">
+                    <a href="javascript:;">
+                        <i class="layui-icon layui-icon-user"></i>
+                        管理员
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;">个人信息</a></dd>
+                        <dd><a href="javascript:;">安全设置</a></dd>
+                        <hr>
+                        <dd><a href="javascript:;">退出登录</a></dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 侧边栏 -->
+        <div class="layui-side layui-bg-black">
+            <div class="layui-side-scroll">
+                <ul class="layui-nav layui-nav-tree" lay-filter="side">
+                    <li class="layui-nav-item">
+                        <a href="/admin/rbac">
+                            <i class="layui-icon layui-icon-dashboard"></i>
+                            <span>控制台</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/rbac/users">
+                            <i class="layui-icon layui-icon-user"></i>
+                            <span>用户管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/rbac/groups">
+                            <i class="layui-icon layui-icon-group"></i>
+                            <span>用户组管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="/admin/rbac/permissions">
+                            <i class="layui-icon layui-icon-vercode"></i>
+                            <span>权限管理</span>
+                        </a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;">
+                            <i class="layui-icon layui-icon-set"></i>
+                            <span>系统设置</span>
+                        </a>
+                        <dl class="layui-nav-child">
+                            <dd><a href="/admin/rbac/config">权限配置</a></dd>
+                            <dd><a href="/admin/rbac/cache">缓存管理</a></dd>
+                            <dd><a href="/admin/rbac/logs">操作日志</a></dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 主体 -->
+        <div class="layui-body">
+            <div style="padding: 15px;">
+                <!-- 面包屑 -->
+                <div class="content-header">
+                    <h1>{{title}}</h1>
+                </div>
+                
+                <!-- 内容区域 -->
+                <div id="main-content">
+                    {{content}}
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部 -->
+        <div class="layui-footer" style="text-align: center; color: #999;">
+            © 2024 Webman RBAC 权限管理系统
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/layui@2.8.18/dist/layui.js"></script>
+    <script>
+        layui.use(['element', 'layer'], function(){
+            var element = layui.element;
+            var layer = layui.layer;
+            
+            // 设置当前选中的菜单项
+            var currentPath = location.pathname;
+            $('.layui-nav-tree a').each(function(){
+                if ($(this).attr('href') === currentPath) {
+                    $(this).parent().addClass('layui-this');
+                }
+            });
+        });
+        
+        // 通用Ajax错误处理
+        function handleAjaxError(xhr, status, error) {
+            console.error('Ajax Error:', xhr, status, error);
+            layer.msg('网络请求失败，请稍后重试', {icon: 2});
+        }
+        
+        // 通用成功消息
+        function showSuccess(msg) {
+            layer.msg(msg || '操作成功', {icon: 1});
+        }
+        
+        // 通用错误消息
+        function showError(msg) {
+            layer.msg(msg || '操作失败', {icon: 2});
+        }
+        
+        // 确认对话框
+        function confirmAction(msg, callback) {
+            layer.confirm(msg || '确定要执行此操作吗？', {
+                btn: ['确定', '取消']
+            }, function(index) {
+                callback && callback();
+                layer.close(index);
+            });
+        }
+    </script>
+    
+    {{scripts}}
+</body>
+</html> 

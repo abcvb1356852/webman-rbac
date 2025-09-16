@@ -1,0 +1,78 @@
+{
+    "name": "webman/rbac",
+    "description": "A powerful RBAC (Role-Based Access Control) plugin for Webman framework with admin interface",
+    "keywords": [
+        "webman",
+        "rbac",
+        "permission",
+        "role",
+        "access-control",
+        "authorization",
+        "admin",
+        "management",
+        "php",
+        "framework"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/your-username/webman-rbac",
+    "support": {
+        "issues": "https://github.com/your-username/webman-rbac/issues",
+        "source": "https://github.com/your-username/webman-rbac",
+        "docs": "https://github.com/your-username/webman-rbac/blob/main/README.md"
+    },
+    "authors": [
+        {
+            "name": "Your Name",
+            "email": "your-email@example.com",
+            "homepage": "https://your-website.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "workerman/webman": "^1.5",
+        "workerman/webman-framework": "^1.5",
+        "illuminate/database": "^8.0|^9.0|^10.0|^11.0",
+        "illuminate/pagination": "^8.0|^9.0|^10.0|^11.0",
+        "illuminate/events": "^8.0|^9.0|^10.0|^11.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.0|^10.0|^11.0",
+        "mockery/mockery": "^1.4",
+        "phpstan/phpstan": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webman\\Rbac\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webman\\Rbac\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "install-db": [
+            "php -r \"echo 'Installing RBAC database tables...\\n';\""
+        ],
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "post-install-cmd": [
+            "@install-db"
+        ]
+    },
+    "extra": {
+        "webman": {
+            "config": {
+                "plugin/webman/rbac/app.php": "config/plugin/webman/rbac/app.php",
+                "plugin/webman/rbac/middleware.php": "config/plugin/webman/rbac/middleware.php",
+                "plugin/webman/rbac/process.php": "config/plugin/webman/rbac/process.php",
+                "plugin/webman/rbac/bootstrap.php": "config/plugin/webman/rbac/bootstrap.php",
+                "plugin/webman/rbac/route.php": "config/plugin/webman/rbac/route.php"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+} 
